@@ -1,0 +1,30 @@
+import requests
+
+latitude = input("Enter latitude: ")
+longitude = input("Enter longitude: ")
+api_key = "656b7b78702206d915bd36f116f82967"
+api_url = f"https://api.openweathermap.org/data/2.5/weather?lat={latitude}&lon={longitude}&appid={api_key}"
+
+response = requests.get(api_url)
+
+if response.status_code == 200:
+    data = response.json()
+    print("Weather data:", data)
+else:
+    print("Error:", response.status_code, response.text)
+if 'main' in data and 'temp' in data['main']:
+    temperature_kelvin = data['main']['temp']
+    temperature_celsius = temperature_kelvin - 273.15
+    print(f"Temperature in Celsius: {temperature_celsius:.2f}°C")
+
+if 'weather' in data and len(data['weather']) > 0 and 'description' in data['weather'][0]:
+    weather_type = data['weather'][0]['description']
+    print(f"Weather type: {weather_type}")
+------------------------------------------------------------------------------------------------------------------                                                                                       						OUTPUT 
+------------------------------------------------------------------------------------------------------------------
+
+Enter latitude: 17.0005
+Enter longitude: 81.8040
+Weather data: {'coord': {'lon': 81.804, 'lat': 17.0005}, 'weather': [{'id': 804, 'main': 'Clouds', 'description': 'overcast clouds', 'icon': '04d'}], 'base': 'stations', 'main': {'temp': 300.2, 'feels_like': 303.92, 'temp_min': 300.2, 'temp_max': 300.2, 'pressure': 998, 'humidity': 89, 'sea_level': 998, 'grnd_level': 995}, 'visibility': 3000, 'wind': {'speed': 5.14, 'deg': 230, 'gust': 10.29}, 'clouds': {'all': 100}, 'dt': 1753439140, 'sys': {'type': 1, 'id': 9225, 'country': 'IN', 'sunrise': 1753402221, 'sunset': 1753448877}, 'timezone': 19800, 'id': 1258932, 'name': 'Rajahmundry', 'cod': 200}
+Temperature in Celsius: 27.05°C
+Weather type: overcast clouds
